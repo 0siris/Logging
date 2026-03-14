@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Runtime.CompilerServices;
 using Elastic.Ingest.Elasticsearch;
 using Elastic.Ingest.Elasticsearch.DataStreams;
@@ -34,7 +35,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
     /// </summary>
     /// <param name="rollingFilePath">Rolling file path pattern, for example <c>logs/docsharp-.log</c>.</param>
     public SerilogLoggerLib(string rollingFilePath = "logs/docsharp-.log") {
-        minimumLevelSwitch = new LoggingLevelSwitch(LogEventLevel.Verbose);
+        minimumLevelSwitch = new LoggingLevelSwitch(LogEventLevel.Information);
         disposableLogger = CreateDefaultLogger(rollingFilePath, minimumLevelSwitch);
         logger = disposableLogger;
     }
@@ -44,7 +45,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
     /// </summary>
     /// <param name="logger">External Serilog logger instance.</param>
     public SerilogLoggerLib(ILogger logger) {
-        minimumLevelSwitch = new LoggingLevelSwitch(LogEventLevel.Verbose);
+        minimumLevelSwitch = new LoggingLevelSwitch(LogEventLevel.Information);
         this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
@@ -268,6 +269,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
+    [DebuggerStepThrough]
     public void Info(
         [Localizable(false)] string message,
         object[]? propertyValues = null,

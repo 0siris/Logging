@@ -40,16 +40,10 @@ public sealed class ConsoleLogger : ILog, IDisposable {
         Error
     }
 
-    private readonly struct LogEntry {
-        public LogEntry(LogLevel level, string line, string? exceptionText) {
-            Level = level;
-            Line = line;
-            ExceptionText = exceptionText;
-        }
-
-        public LogLevel Level { get; }
-        public string Line { get; }
-        public string? ExceptionText { get; }
+    private readonly struct LogEntry(LogLevel level, string line, string? exceptionText) {
+        public LogLevel Level { get; } = level;
+        public string Line { get; } = line;
+        public string? ExceptionText { get; } = exceptionText;
     }
 
     /// <summary>
