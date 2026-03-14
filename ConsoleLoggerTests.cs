@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Text;
 using LoggerLib;
+using Serilog.Events;
 using Xunit;
 
 namespace LoggerLib.Tests;
@@ -84,6 +85,22 @@ public sealed class ConsoleLoggerTests {
         logger.Info("Test");
         logger.Dispose();
         logger.Dispose();
+    }
+
+    [Fact]
+    public void MinimumLevelFiltersLowerSeverityMessages() {
+        using var capture = new ConsoleCapture();
+        using var logger = new ConsoleLogger();
+        logger.MinimumLevel = LogEventLevel.Warning;
+
+        logger.Info("Should not be written");
+        logger.Warn("Should be written");
+
+        logger.Dispose();
+
+        var output = capture.GetContent();
+        Assert.DoesNotContain("Should not be written", output, StringComparison.Ordinal);
+        Assert.Contains("Should be written", output, StringComparison.Ordinal);
     }
 
     [Fact]
