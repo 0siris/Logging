@@ -18,6 +18,8 @@ This document captures the logging API design decisions for `LoggerLib`.
 
 - Add `Trace()` helper with caller-only signature (`path`, `line`, `method`).
     - Internally forwarded to `Info("Trace")`.
+- Add `VerboseTrace()` helper with caller-only signature (`path`, `line`, `method`).
+    - Internally forwarded to `Verbose("Trace")`.
 - Keep existing array-based signatures for compatibility:
     - `object[]? propertyValues`
 - Add typed overloads following Serilog-style patterns:
@@ -56,6 +58,7 @@ Target method families for each level (`Verbose`, `Debug`, `Info`, `Warn`, `Erro
 
 ```csharp
 log.Trace();
+log.VerboseTrace();
 log.Info("Observed {Count} item(s).", count);
 log.Warn("Path {Path} is not reachable on {Host}.", path, host);
 log.Debug("Moved {Source} to {Target} in {DurationMs} ms.", source, target, durationMs);

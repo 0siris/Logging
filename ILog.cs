@@ -19,6 +19,16 @@ public interface ILog {
     );
 
     /// <summary>
+    /// Writes a verbose trace marker message using caller metadata only.
+    /// Internally this is emitted as <c>Verbose("Trace")</c>.
+    /// </summary>
+    void VerboseTrace(
+        [CallerFilePath] string path = "?",
+        [CallerLineNumber] int line = -1,
+        [CallerMemberName] string method = "?"
+    );
+
+    /// <summary>
     /// Writes a verbose-level message.
     /// </summary>
     [MessageTemplateFormatMethod("message")]

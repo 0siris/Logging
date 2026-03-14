@@ -23,6 +23,13 @@ namespace LoggerLib
         ) { }
 
         /// <inheritdoc />
+        public void VerboseTrace(
+            [CallerFilePath] string path = "?",
+            [CallerLineNumber] int line = -1,
+            [CallerMemberName] string method = "?"
+        ) { }
+
+        /// <inheritdoc />
         [MessageTemplateFormatMethod("message")]
         public void Verbose(
             [Localizable(false)] string message,

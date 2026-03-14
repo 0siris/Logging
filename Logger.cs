@@ -38,6 +38,17 @@ public static class Logger {
         Current.Trace(path, line, method);
 
     /// <summary>
+    /// Writes a verbose trace marker message using caller metadata only.
+    /// Internally this is emitted as <c>Verbose("Trace")</c>.
+    /// </summary>
+    public static void VerboseTrace(
+        [CallerFilePath] string path = "?",
+        [CallerLineNumber] int line = -1,
+        [CallerMemberName] string method = "?"
+    ) =>
+        Current.VerboseTrace(path, line, method);
+
+    /// <summary>
     /// Writes a verbose-level message.
     /// </summary>
     [MessageTemplateFormatMethod("message")]

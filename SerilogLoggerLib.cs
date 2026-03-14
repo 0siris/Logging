@@ -53,6 +53,14 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         Info("Trace", path: path, line: line, method: method);
 
     /// <inheritdoc />
+    public void VerboseTrace(
+        [CallerFilePath] string path = "?",
+        [CallerLineNumber] int line = -1,
+        [CallerMemberName] string method = "?"
+    ) =>
+        Verbose("Trace", path: path, line: line, method: method);
+
+    /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
     public void Verbose(
         [Localizable(false)] string message,

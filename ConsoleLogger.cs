@@ -98,6 +98,17 @@ public sealed class ConsoleLogger : ILog, IDisposable {
         WriteCore(LogLevel.Info, null, "Trace", (object[]?)null, path, line, method);
 
     /// <summary>
+    /// Writes a verbose trace marker message using caller metadata only.
+    /// Internally this is emitted as <c>Verbose("Trace")</c>.
+    /// </summary>
+    public void VerboseTrace(
+        [CallerFilePath] string path = "?",
+        [CallerLineNumber] int line = -1,
+        [CallerMemberName] string method = "?"
+    ) =>
+        WriteCore(LogLevel.Verbose, null, "Trace", (object[]?)null, path, line, method);
+
+    /// <summary>
     /// Writes a verbose-level message.
     /// </summary>
     [MessageTemplateFormatMethod("message")]
