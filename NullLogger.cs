@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Serilog.Core;
+using Serilog.Events;
 
 namespace LoggerLib
 {
@@ -14,6 +15,9 @@ namespace LoggerLib
         public static readonly ILog Instance = new NullLogger();
 
         private NullLogger() { }
+
+        /// <inheritdoc />
+        public LogEventLevel MinimumLevel { get; set; } = LogEventLevel.Fatal;
 
         /// <inheritdoc />
         public void Trace(

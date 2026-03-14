@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Serilog.Core;
+using Serilog.Events;
 
 namespace LoggerLib;
 
@@ -16,6 +17,14 @@ public static class Logger {
     public static ILog Current => Volatile.Read(ref current);
 
     /// <summary>
+    /// Gets or sets the minimum level used by the current logger implementation.
+    /// </summary>
+    public static LogEventLevel MinimumLevel {
+        get => Current.MinimumLevel;
+        set => Current.MinimumLevel = value;
+    }
+
+    /// <summary>
     /// Maps the static logger facade to a concrete logger instance, typically provided by DI.
     /// </summary>
     /// <param name="log">Logger instance to use for subsequent static calls.</param>
@@ -25,6 +34,11 @@ public static class Logger {
     /// Resets the static logger facade to the default console logger.
     /// </summary>
     public static void Reset() => Interlocked.Exchange(ref current, ConsoleLogger.Instance);
+
+    /// <summary>
+    /// Switches the current logger to a new minimum level at runtime.
+    /// </summary>
+    public static void SwitchMinimumLevel(LogEventLevel minimumLevel) => Current.MinimumLevel = minimumLevel;
 
     /// <summary>
     /// Writes a trace marker message using caller metadata only.

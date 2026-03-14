@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Channels;
 using Serilog.Core;
+using Serilog.Events;
 
 namespace LoggerLib;
 
@@ -29,6 +30,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
 
     private long droppedEntries;
     private int disposeState;
+    private int minimumLevel = (int)LogLevel.Verbose;
 
     private enum LogLevel {
         Verbose,
@@ -84,6 +86,12 @@ public sealed class ConsoleLogger : ILog, IDisposable {
                                            CancellationToken.None,
                                            TaskCreationOptions.LongRunning,
                                            TaskScheduler.Default).Unwrap();
+    }
+
+    /// <inheritdoc />
+    public LogEventLevel MinimumLevel {
+        get => ToSerilogLevel((LogLevel)Volatile.Read(ref minimumLevel));
+        set => Volatile.Write(ref minimumLevel, (int)ToInternalLevel(value));
     }
 
     /// <summary>
@@ -705,6 +713,9 @@ public sealed class ConsoleLogger : ILog, IDisposable {
         int line,
         string method
     ) {
+        if (!IsEnabled(level))
+            return;
+
         var span = propertyValues is null
             ? ReadOnlySpan<object?>.Empty
             : propertyValues.AsSpan();
@@ -721,6 +732,9 @@ public sealed class ConsoleLogger : ILog, IDisposable {
         int line,
         string method
     ) {
+        if (!IsEnabled(level))
+            return;
+
         var renderedMessage = RenderMessage(message, p1);
         WriteRendered(level, exception, renderedMessage, path, line, method);
     }
@@ -735,6 +749,9 @@ public sealed class ConsoleLogger : ILog, IDisposable {
         int line,
         string method
     ) {
+        if (!IsEnabled(level))
+            return;
+
         var renderedMessage = RenderMessage(message, p1, p2);
         WriteRendered(level, exception, renderedMessage, path, line, method);
     }
@@ -750,6 +767,9 @@ public sealed class ConsoleLogger : ILog, IDisposable {
         int line,
         string method
     ) {
+        if (!IsEnabled(level))
+            return;
+
         var renderedMessage = RenderMessage(message, p1, p2, p3);
         WriteRendered(level, exception, renderedMessage, path, line, method);
     }
@@ -764,6 +784,8 @@ public sealed class ConsoleLogger : ILog, IDisposable {
         string method
     ) {
         if (Volatile.Read(ref disposeState) != 0)
+            return;
+        if (!IsEnabled(level))
             return;
 
         var renderedMessage = propertyValues.IsEmpty
@@ -1002,6 +1024,29 @@ public sealed class ConsoleLogger : ILog, IDisposable {
 
         builder.Append(value);
     }
+
+    private bool IsEnabled(LogLevel level) => level >= (LogLevel)Volatile.Read(ref minimumLevel);
+
+    private static LogLevel ToInternalLevel(LogEventLevel level) =>
+        level switch {
+            LogEventLevel.Verbose => LogLevel.Verbose,
+            LogEventLevel.Debug => LogLevel.Debug,
+            LogEventLevel.Information => LogLevel.Info,
+            LogEventLevel.Warning => LogLevel.Warn,
+            LogEventLevel.Error => LogLevel.Error,
+            LogEventLevel.Fatal => LogLevel.Error,
+            _ => throw new ArgumentOutOfRangeException(nameof(level), level, "Unsupported log level.")
+        };
+
+    private static LogEventLevel ToSerilogLevel(LogLevel level) =>
+        level switch {
+            LogLevel.Verbose => LogEventLevel.Verbose,
+            LogLevel.Debug => LogEventLevel.Debug,
+            LogLevel.Info => LogEventLevel.Information,
+            LogLevel.Warn => LogEventLevel.Warning,
+            LogLevel.Error => LogEventLevel.Error,
+            _ => LogEventLevel.Information
+        };
 
     private static string GetLevelToken(LogLevel level) =>
         level switch {

@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using Serilog.Core;
+using Serilog.Events;
 
 namespace LoggerLib;
 
@@ -8,6 +9,11 @@ namespace LoggerLib;
 /// Common logging abstraction used across DocSharp components.
 /// </summary>
 public interface ILog {
+    /// <summary>
+    /// Gets or sets the minimum level that is written by this logger instance.
+    /// </summary>
+    LogEventLevel MinimumLevel { get; set; }
+
     /// <summary>
     /// Writes a trace marker message using caller metadata only.
     /// Internally this is emitted as <c>Info("Trace")</c>.

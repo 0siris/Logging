@@ -5,6 +5,7 @@ using Elastic.Ingest.Elasticsearch.DataStreams;
 using Elastic.Serilog.Sinks;
 using Serilog;
 using Serilog.Core;
+using Serilog.Events;
 using CoreLogger = Serilog.Core.Logger;
 
 namespace LoggerLib;
@@ -25,6 +26,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
 
     private readonly ILogger logger;
     private readonly CoreLogger? disposableLogger;
+    private readonly LoggingLevelSwitch minimumLevelSwitch;
 
     /// <summary>
     /// Creates a standard logger that writes to console, debug output, and rolling files,
@@ -32,7 +34,8 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
     /// </summary>
     /// <param name="rollingFilePath">Rolling file path pattern, for example <c>logs/docsharp-.log</c>.</param>
     public SerilogLoggerLib(string rollingFilePath = "logs/docsharp-.log") {
-        disposableLogger = CreateDefaultLogger(rollingFilePath);
+        minimumLevelSwitch = new LoggingLevelSwitch(LogEventLevel.Verbose);
+        disposableLogger = CreateDefaultLogger(rollingFilePath, minimumLevelSwitch);
         logger = disposableLogger;
     }
 
@@ -41,7 +44,14 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
     /// </summary>
     /// <param name="logger">External Serilog logger instance.</param>
     public SerilogLoggerLib(ILogger logger) {
+        minimumLevelSwitch = new LoggingLevelSwitch(LogEventLevel.Verbose);
         this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    }
+
+    /// <inheritdoc />
+    public LogEventLevel MinimumLevel {
+        get => minimumLevelSwitch.MinimumLevel;
+        set => minimumLevelSwitch.MinimumLevel = value;
     }
 
     /// <inheritdoc />
@@ -69,7 +79,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Verbose(message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Verbose, path, line, method)?.Verbose(message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -80,7 +90,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Verbose(message, p1);
+        WithCaller(LogEventLevel.Verbose, path, line, method)?.Verbose(message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -92,7 +102,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Verbose(message, p1, p2);
+        WithCaller(LogEventLevel.Verbose, path, line, method)?.Verbose(message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -105,7 +115,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Verbose(message, p1, p2, p3);
+        WithCaller(LogEventLevel.Verbose, path, line, method)?.Verbose(message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -117,7 +127,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Verbose(exception, message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Verbose, path, line, method)?.Verbose(exception, message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -129,7 +139,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Verbose(exception, message, p1);
+        WithCaller(LogEventLevel.Verbose, path, line, method)?.Verbose(exception, message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -142,7 +152,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Verbose(exception, message, p1, p2);
+        WithCaller(LogEventLevel.Verbose, path, line, method)?.Verbose(exception, message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -156,7 +166,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Verbose(exception, message, p1, p2, p3);
+        WithCaller(LogEventLevel.Verbose, path, line, method)?.Verbose(exception, message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -167,7 +177,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Debug(message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Debug, path, line, method)?.Debug(message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -178,7 +188,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Debug(message, p1);
+        WithCaller(LogEventLevel.Debug, path, line, method)?.Debug(message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -190,7 +200,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Debug(message, p1, p2);
+        WithCaller(LogEventLevel.Debug, path, line, method)?.Debug(message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -203,7 +213,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Debug(message, p1, p2, p3);
+        WithCaller(LogEventLevel.Debug, path, line, method)?.Debug(message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -215,7 +225,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Debug(exception, message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Debug, path, line, method)?.Debug(exception, message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -227,7 +237,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Debug(exception, message, p1);
+        WithCaller(LogEventLevel.Debug, path, line, method)?.Debug(exception, message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -240,7 +250,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Debug(exception, message, p1, p2);
+        WithCaller(LogEventLevel.Debug, path, line, method)?.Debug(exception, message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -254,7 +264,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Debug(exception, message, p1, p2, p3);
+        WithCaller(LogEventLevel.Debug, path, line, method)?.Debug(exception, message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -265,7 +275,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Information(message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Information, path, line, method)?.Information(message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -276,7 +286,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Information(message, p1);
+        WithCaller(LogEventLevel.Information, path, line, method)?.Information(message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -288,7 +298,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Information(message, p1, p2);
+        WithCaller(LogEventLevel.Information, path, line, method)?.Information(message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -301,7 +311,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Information(message, p1, p2, p3);
+        WithCaller(LogEventLevel.Information, path, line, method)?.Information(message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -313,7 +323,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Information(exception, message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Information, path, line, method)?.Information(exception, message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -325,7 +335,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Information(exception, message, p1);
+        WithCaller(LogEventLevel.Information, path, line, method)?.Information(exception, message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -338,7 +348,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Information(exception, message, p1, p2);
+        WithCaller(LogEventLevel.Information, path, line, method)?.Information(exception, message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -352,7 +362,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Information(exception, message, p1, p2, p3);
+        WithCaller(LogEventLevel.Information, path, line, method)?.Information(exception, message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -363,7 +373,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Warning(message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Warning, path, line, method)?.Warning(message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -374,7 +384,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Warning(message, p1);
+        WithCaller(LogEventLevel.Warning, path, line, method)?.Warning(message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -386,7 +396,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Warning(message, p1, p2);
+        WithCaller(LogEventLevel.Warning, path, line, method)?.Warning(message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -399,7 +409,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Warning(message, p1, p2, p3);
+        WithCaller(LogEventLevel.Warning, path, line, method)?.Warning(message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -411,7 +421,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Warning(exception, message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Warning, path, line, method)?.Warning(exception, message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -423,7 +433,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Warning(exception, message, p1);
+        WithCaller(LogEventLevel.Warning, path, line, method)?.Warning(exception, message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -436,7 +446,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Warning(exception, message, p1, p2);
+        WithCaller(LogEventLevel.Warning, path, line, method)?.Warning(exception, message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -450,7 +460,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Warning(exception, message, p1, p2, p3);
+        WithCaller(LogEventLevel.Warning, path, line, method)?.Warning(exception, message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -461,7 +471,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Error(message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Error, path, line, method)?.Error(message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -472,7 +482,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Error(message, p1);
+        WithCaller(LogEventLevel.Error, path, line, method)?.Error(message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -484,7 +494,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Error(message, p1, p2);
+        WithCaller(LogEventLevel.Error, path, line, method)?.Error(message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -497,7 +507,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Error(message, p1, p2, p3);
+        WithCaller(LogEventLevel.Error, path, line, method)?.Error(message, p1, p2, p3);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -509,7 +519,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Error(exception, message, propertyValues ?? []);
+        WithCaller(LogEventLevel.Error, path, line, method)?.Error(exception, message, propertyValues ?? []);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -521,7 +531,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Error(exception, message, p1);
+        WithCaller(LogEventLevel.Error, path, line, method)?.Error(exception, message, p1);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -534,7 +544,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Error(exception, message, p1, p2);
+        WithCaller(LogEventLevel.Error, path, line, method)?.Error(exception, message, p1, p2);
 
     /// <inheritdoc />
     [MessageTemplateFormatMethod("message")]
@@ -548,7 +558,7 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
     ) =>
-        WithCaller(path, line, method).Error(exception, message, p1, p2, p3);
+        WithCaller(LogEventLevel.Error, path, line, method)?.Error(exception, message, p1, p2, p3);
 
     /// <summary>
     /// Disposes internally created Serilog logger resources.
@@ -558,22 +568,26 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
     /// <summary>
     /// Adds caller metadata to the log context.
     /// </summary>
-    private ILogger WithCaller(string path, int line, string method) =>
-        logger.ForContext("FilePath", path)
-              .ForContext("LineNumber", line)
-              .ForContext("MemberName", method)
-              .ForContext("ThreadId", Thread.CurrentThread.ManagedThreadId)
-              .ForContext("TaskId", Task.CurrentId);
+    private ILogger? WithCaller(LogEventLevel level, string path, int line, string method) {
+        if (!IsEnabled(level))
+            return null;
+
+        return logger.ForContext("FilePath", path)
+                     .ForContext("LineNumber", line)
+                     .ForContext("MemberName", method)
+                     .ForContext("ThreadId", Thread.CurrentThread.ManagedThreadId)
+                     .ForContext("TaskId", Task.CurrentId);
+    }
 
     /// <summary>
     /// Builds the default Serilog pipeline used by this assembly.
     /// Elasticsearch is added opportunistically when available.
     /// </summary>
-    private static CoreLogger CreateDefaultLogger(string rollingFilePath) {
+    private static CoreLogger CreateDefaultLogger(string rollingFilePath, LoggingLevelSwitch minimumLevelSwitch) {
         EnsureLogDirectoryExists(rollingFilePath);
 
         var configuration = new LoggerConfiguration()
-                            .MinimumLevel.Verbose()
+                            .MinimumLevel.ControlledBy(minimumLevelSwitch)
                             .WriteTo.Console(outputTemplate: Template)
                             .WriteTo.Debug(outputTemplate: Template)
                             .WriteTo.File(path: rollingFilePath,
@@ -597,6 +611,9 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
 
         return configuration.CreateLogger();
     }
+
+    private bool IsEnabled(LogEventLevel level) =>
+        level >= minimumLevelSwitch.MinimumLevel && logger.IsEnabled(level);
 
     private static void EnsureLogDirectoryExists(string rollingFilePath) {
         var directory = Path.GetDirectoryName(rollingFilePath);
@@ -629,3 +646,4 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         }
     }
 }
+
