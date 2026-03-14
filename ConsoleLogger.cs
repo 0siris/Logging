@@ -30,7 +30,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
 
     private long droppedEntries;
     private int disposeState;
-    private int minimumLevel = (int)LogLevel.Verbose;
+    private int minimumLevel = (int)LogLevel.Info;
 
     private enum LogLevel {
         Verbose,
