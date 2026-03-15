@@ -409,7 +409,7 @@ public static class Logger {
     /// </summary>
     [MessageTemplateFormatMethod("message")]
     public static void Warn(
-        [Localizable(false)] string message,
+        [Localizable(false)] string? message,
         object[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
