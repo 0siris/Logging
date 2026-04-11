@@ -24,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\libraries\LoggerLib\LoggerLib.csproj" />
+    <ProjectReference Include="..\..\LoggerLib.csproj" />
   </ItemGroup>
 
 </Project>
