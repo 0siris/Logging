@@ -2,6 +2,9 @@
 
 Updated: 2026-03-07
 
+Dependency alignment (2026-11-06): the existing Serilog reference is pinned to 4.4.0, matching the
+MeshMeister logging owner. Public logging signatures, sink configuration and caller metadata are unchanged.
+
 ## Purpose
 
 This document captures the logging API design decisions for `LoggerLib`.
