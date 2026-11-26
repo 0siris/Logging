@@ -17,6 +17,10 @@ This document captures the logging API design decisions for `LoggerLib`.
 - `ConsoleLogger`: default fallback implementation when no other logger is provided.
 - `NullLogger`: explicit no-op logger.
 
+A host can supply a function that resolves its active Serilog logger and a shared `LoggingLevelSwitch`.
+Use `Logger.UseIfDefault` to install this integration when the console fallback is active and preserve
+an explicitly configured `ILog`.
+
 ## API Design Decisions
 
 - Add `Trace()` helper with caller-only signature (`path`, `line`, `method`).

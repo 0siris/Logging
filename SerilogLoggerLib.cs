@@ -25,7 +25,8 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
     private static readonly Uri DefaultElasticsearchEndpoint = new("http://localhost:9200", UriKind.Absolute);
     private static readonly TimeSpan ElasticsearchProbeTimeout = TimeSpan.FromMilliseconds(1000);
 
-    private readonly ILogger logger;
+    private readonly ILogger? logger;
+    private readonly Func<ILogger>? getLogger;
     private readonly CoreLogger? disposableLogger;
     private readonly LoggingLevelSwitch minimumLevelSwitch;
 
@@ -47,6 +48,16 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
     public SerilogLoggerLib(ILogger logger) {
         minimumLevelSwitch = new LoggingLevelSwitch(LogEventLevel.Information);
         this.logger = logger ?? throw new ArgumentNullException(nameof(logger));
+    }
+
+    /// <summary>Uses the host's current Serilog logger and log level switch.</summary>
+    /// <param name="getLogger">Resolves the logger for each enabled call.</param>
+    /// <param name="minimumLevelSwitch">The host's shared minimum level switch.</param>
+    public SerilogLoggerLib(Func<ILogger> getLogger, LoggingLevelSwitch minimumLevelSwitch) {
+        ArgumentNullException.ThrowIfNull(getLogger);
+        ArgumentNullException.ThrowIfNull(minimumLevelSwitch);
+        this.getLogger = getLogger;
+        this.minimumLevelSwitch = minimumLevelSwitch;
     }
 
     /// <inheritdoc />
@@ -571,14 +582,18 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
     /// Adds caller metadata to the log context.
     /// </summary>
     private ILogger? WithCaller(LogEventLevel level, string path, int line, string method) {
-        if (!IsEnabled(level))
+        if (level < minimumLevelSwitch.MinimumLevel)
             return null;
 
-        return logger.ForContext("FilePath", path)
-                     .ForContext("LineNumber", line)
-                     .ForContext("MemberName", method)
-                     .ForContext("ThreadId", Thread.CurrentThread.ManagedThreadId)
-                     .ForContext("TaskId", Task.CurrentId);
+        var currentLogger = getLogger is null ? logger! : getLogger();
+        if (!currentLogger.IsEnabled(level))
+            return null;
+
+        return currentLogger.ForContext("FilePath", path)
+                            .ForContext("LineNumber", line)
+                            .ForContext("MemberName", method)
+                            .ForContext("ThreadId", Thread.CurrentThread.ManagedThreadId)
+                            .ForContext("TaskId", Task.CurrentId);
     }
 
     /// <summary>
@@ -614,8 +629,6 @@ public sealed class SerilogLoggerLib : ILog, IDisposable {
         return configuration.CreateLogger();
     }
 
-    private bool IsEnabled(LogEventLevel level) =>
-        level >= minimumLevelSwitch.MinimumLevel && logger.IsEnabled(level);
 
     private static void EnsureLogDirectoryExists(string rollingFilePath) {
         var directory = Path.GetDirectoryName(rollingFilePath);

@@ -30,6 +30,12 @@ public static class Logger {
     /// <param name="log">Logger instance to use for subsequent static calls.</param>
     public static void Use(ILog log) => Interlocked.Exchange(ref current, log ?? ConsoleLogger.Instance);
 
+    /// Installs the host logger if no logger has been explicitly configured.
+    public static void UseIfDefault(ILog log) {
+        ArgumentNullException.ThrowIfNull(log);
+        Interlocked.CompareExchange(ref current, log, ConsoleLogger.Instance);
+    }
+
     /// <summary>
     /// Resets the static logger facade to the default console logger.
     /// </summary>
