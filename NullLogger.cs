@@ -37,7 +37,7 @@ namespace LoggerLib
         [MessageTemplateFormatMethod("message")]
         public void Verbose(
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -81,7 +81,7 @@ namespace LoggerLib
         public void Verbose(
             Exception exception,
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -127,7 +127,7 @@ namespace LoggerLib
         [MessageTemplateFormatMethod("message")]
         public void Debug(
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -171,7 +171,7 @@ namespace LoggerLib
         public void Debug(
             Exception exception,
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -217,7 +217,7 @@ namespace LoggerLib
         [MessageTemplateFormatMethod("message")]
         public void Info(
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -261,7 +261,7 @@ namespace LoggerLib
         public void Info(
             Exception exception,
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -307,7 +307,7 @@ namespace LoggerLib
         [MessageTemplateFormatMethod("message")]
         public void Warn(
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -351,7 +351,7 @@ namespace LoggerLib
         public void Warn(
             Exception exception,
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -397,7 +397,7 @@ namespace LoggerLib
         [MessageTemplateFormatMethod("message")]
         public void Error(
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"
@@ -441,7 +441,7 @@ namespace LoggerLib
         public void Error(
             Exception exception,
             [Localizable(false)] string message,
-            object[]? propertyValues = null,
+            object?[]? propertyValues = null,
             [CallerFilePath] string path = "?",
             [CallerLineNumber] int line = -1,
             [CallerMemberName] string method = "?"

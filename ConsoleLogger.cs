@@ -116,7 +116,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     [MessageTemplateFormatMethod("message")]
     public void Verbose(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -172,7 +172,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     public void Verbose(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -230,7 +230,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     [MessageTemplateFormatMethod("message")]
     public void Debug(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -286,7 +286,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     public void Debug(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -344,7 +344,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     [MessageTemplateFormatMethod("message")]
     public void Info(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -400,7 +400,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     public void Info(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -458,7 +458,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     [MessageTemplateFormatMethod("message")]
     public void Warn(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -514,7 +514,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     public void Warn(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -572,7 +572,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     [MessageTemplateFormatMethod("message")]
     public void Error(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -628,7 +628,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
     public void Error(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -702,7 +702,7 @@ public sealed class ConsoleLogger : ILog, IDisposable {
         LogLevel level,
         Exception? exception,
         string message,
-        object[]? propertyValues,
+        object?[]? propertyValues,
         string path,
         int line,
         string method

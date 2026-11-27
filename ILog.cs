@@ -40,7 +40,7 @@ public interface ILog {
     [MessageTemplateFormatMethod("message")]
     void Verbose(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -92,7 +92,7 @@ public interface ILog {
     void Verbose(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -146,7 +146,7 @@ public interface ILog {
     [MessageTemplateFormatMethod("message")]
     void Debug(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -198,7 +198,7 @@ public interface ILog {
     void Debug(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -252,7 +252,7 @@ public interface ILog {
     [MessageTemplateFormatMethod("message")]
     void Info(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -304,7 +304,7 @@ public interface ILog {
     void Info(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -358,7 +358,7 @@ public interface ILog {
     [MessageTemplateFormatMethod("message")]
     void Warn(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -410,7 +410,7 @@ public interface ILog {
     void Warn(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -464,7 +464,7 @@ public interface ILog {
     [MessageTemplateFormatMethod("message")]
     void Error(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -516,7 +516,7 @@ public interface ILog {
     void Error(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"

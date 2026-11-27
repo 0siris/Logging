@@ -74,7 +74,7 @@ public static class Logger {
     [MessageTemplateFormatMethod("message")]
     public static void Verbose(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -130,7 +130,7 @@ public static class Logger {
     public static void Verbose(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -188,7 +188,7 @@ public static class Logger {
     [MessageTemplateFormatMethod("message")]
     public static void Debug(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -244,7 +244,7 @@ public static class Logger {
     public static void Debug(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -302,7 +302,7 @@ public static class Logger {
     [MessageTemplateFormatMethod("message")]
     public static void Info(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -358,7 +358,7 @@ public static class Logger {
     public static void Info(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -411,17 +411,19 @@ public static class Logger {
         Current.Info(exception, message, p1, p2, p3, path, line, method);
 
     /// <summary>
-    /// Writes a warning-level message.
+    /// Writes a warning-level message when a message template is supplied.
     /// </summary>
     [MessageTemplateFormatMethod("message")]
     public static void Warn(
         [Localizable(false)] string? message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
-    ) =>
-        Current.Warn(message, propertyValues, path, line, method);
+    ) {
+        if (message is not null)
+            Current.Warn(message, propertyValues, path, line, method);
+    }
 
     /// <summary>
     /// Writes a warning-level message with one template property.
@@ -472,7 +474,7 @@ public static class Logger {
     public static void Warn(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -530,7 +532,7 @@ public static class Logger {
     [MessageTemplateFormatMethod("message")]
     public static void Error(
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
@@ -586,7 +588,7 @@ public static class Logger {
     public static void Error(
         Exception exception,
         [Localizable(false)] string message,
-        object[]? propertyValues = null,
+        object?[]? propertyValues = null,
         [CallerFilePath] string path = "?",
         [CallerLineNumber] int line = -1,
         [CallerMemberName] string method = "?"
