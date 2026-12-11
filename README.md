@@ -9,6 +9,8 @@ MeshMeister logging owner. Public logging signatures, sink configuration and cal
 
 This document captures the logging API design decisions for `LoggerLib`.
 
+`LoggerLib` and `LoggerLib.Tests` target .NET 11. Use the .NET 11 SDK to build and test this repository.
+
 ## Core Abstractions
 
 - `ILog`: central logging abstraction used across projects.
